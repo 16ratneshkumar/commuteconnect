@@ -1,0 +1,293 @@
+/* General Layout */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8fafc;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+/* Top Navbar */
+.dashboard-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.menu-icon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  position: fixed;
+  left: -260px;
+  top: 60px;
+  width: 240px;
+  height: calc(100% - 60px);
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 5;
+}
+
+.dashboard-sidebar.open {
+  left: 0;
+}
+
+.sidebar-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-btn {
+  background: #334155;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar-btn:hover {
+  background: #475569;
+}
+
+/* Main Content */
+.dashboard-main {
+  flex: 1;
+  padding: 80px 20px 20px 20px;
+  overflow-y: auto;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+.vehicle-card {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    width: 200px;
+  }
+
+  .app-title {
+    padding-left: 10px;
+    font-size: 1.2rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+}
+/* Dashboard Card Styling */
+.dashboard-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 700px;
+  margin: 40px auto;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #2563eb;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+/* Profile Info Grid */
+.profile-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 25px;
+}
+
+.info-item {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Divider Line */
+.divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 25px 0;
+}
+
+/* Vehicle Info Section */
+.vehicle-info {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.vehicle-title {
+  color: #334155;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-info, .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+    margin: 20px;
+  }
+}
+/* User Dropdown */
+.user-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.user-name.clickable {
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.2s;
+}
+
+.user-name.clickable:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.logout-dropdown {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  background: white;
+  color: #1e293b;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 12px;
+  width: 200px;
+  z-index: 20;
+  animation: fadeIn 0.2s ease;
+}
+
+.user-email {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.logout-dropdown .logout-btn {
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.logout-dropdown .logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Smooth dropdown fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

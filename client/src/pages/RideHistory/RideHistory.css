@@ -1,0 +1,59 @@
+.ridehistory-section {
+  padding: 40px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+.ridehistory-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.ridehistory-header h2 {
+  color: #0f172a;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.welcome-text {
+  color: #334155;
+  margin-top: 8px;
+}
+
+/* Cards Grid */
+.history-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.history-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  transition: 0.2s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+}
+
+.history-card h3 {
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.history-card p {
+  color: #475569;
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+.no-results {
+  text-align: center;
+  color: #475569;
+  margin-top: 30px;
+}

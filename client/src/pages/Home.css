@@ -1,0 +1,122 @@
+/* General Page Styling */
+.home {
+  font-family: 'Inter', sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.hero-content h1 span {
+  color: #e0f2fe;
+}
+
+.hero-content p {
+  max-width: 600px;
+  margin: 15px auto 30px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: 0.3s ease;
+  display: inline-block;
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+
+.btn:hover {
+  background-color: #ffffff;
+  color: #0284c7;
+  transform: translateY(-3px);
+}
+
+/* Info Section */
+.info {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.info h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #0f172a;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+}
+
+.card h3 {
+  color: #0284c7;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Footer */
+.home-footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #f1f5f9;
+  color: #475569;
+  margin-top: auto;
+  border-top: 1px solid #e2e8f0;
+}
+
+.home-footer p {
+  font-size: 0.9rem;
+}

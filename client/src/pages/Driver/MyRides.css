@@ -1,0 +1,229 @@
+/* Reuse dashboard base styles */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8fafc;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+.dashboard-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.menu-icon {
+  cursor: pointer;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* User Dropdown */
+.user-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.user-name.clickable {
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.2s;
+}
+
+.user-name.clickable:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.logout-dropdown {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  background: white;
+  color: #1e293b;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 12px;
+  width: 200px;
+  z-index: 20;
+  animation: fadeIn 0.2s ease;
+}
+
+.user-email {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.logout-dropdown .logout-btn {
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.logout-dropdown .logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  position: fixed;
+  left: -260px;
+  top: 60px;
+  width: 240px;
+  height: calc(100% - 60px);
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 5;
+}
+
+.dashboard-sidebar.open {
+  left: 0;
+}
+
+.sidebar-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-btn {
+  background: #334155;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar-btn:hover {
+  background: #475569;
+}
+
+/* Main Content */
+.dashboard-main {
+  flex: 1;
+  padding: 80px 20px 20px 20px;
+  overflow-y: auto;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #2563eb;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+/* Ride Cards */
+.rides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ride-card {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ride-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.ride-destination {
+  color: #2563eb;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.ride-details p {
+  margin: 4px 0;
+}
+
+.loading-message,
+.error-message,
+.no-rides-message {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.error-message {
+  color: red;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-sidebar {
+    width: 200px;
+  }
+  .app-title {
+    font-size: 1.2rem;
+  }
+  .user-name {
+    display: none;
+  }
+  .dashboard-card {
+    padding: 20px;
+  }
+}
